@@ -20,11 +20,13 @@
       <td data-col="category">{{ product.category.name }}</td>
       <td data-col="price" class="num">{{ product.price|won }}</td>
       {% if show_member_price %}<td data-col="member_price" class="num">{{ product.price|member_price:member_tier|won }}</td>{% endif %}
-      <td data-col="ingredients">{{ product.ingredient_names }}</td>
-      {% with stock=product.stock_total %}
+      <td data-col="ingredients">{{ product.list_ingredients }}</td>
+      {% with stock=product.open_stock %}
       <td data-col="stock" class="num">{% if stock %}{{ stock }}개{% else %}<span class="soldout">품절</span>{% endif %}</td>
       {% endwith %}
-      <td data-col="rating" class="{% if product.rating_summary == '리뷰 없음' %}muted{% endif %}">{{ product.rating_summary }}</td>
+      {% with rating=product.list_rating %}
+      <td data-col="rating" class="{% if rating == '리뷰 없음' %}muted{% endif %}">{{ rating }}</td>
+      {% endwith %}
     </tr>
   {% empty %}
     <tr><td colspan="7" class="muted">판매 중인 상품이 없습니다.</td></tr>
